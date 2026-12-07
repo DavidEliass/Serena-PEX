@@ -19,8 +19,10 @@ export interface StorefrontProduct {
   maxInstallments: number;
 }
 
-function getMediaUrl(media: string | Media | null | undefined): string {
-  if (!media || typeof media === "string") return "/placeholder-product.png";
+function getMediaUrl(
+  media: number | string | Media | null | undefined,
+): string {
+  if (!media || typeof media !== "object") return "/placeholder-product.png";
   return media.url || "/placeholder-product.png";
 }
 
@@ -33,10 +35,22 @@ function normalizeProduct(doc: Product): StorefrontProduct {
   const availableSizes: string[] = [];
 
   for (const item of doc.sizes ?? []) {
+    const sizeDoc =
+      item.size && typeof item.size === "object"
+        ? (item.size as Size & {
+            label?: string;
+            name?: string;
+            title?: string;
+          })
+        : null;
+
     const label =
-      typeof item.size === "string"
-        ? item.size
-        : (item.size as Size)?.label || (item.size as Size)?.name || "";
+      sizeDoc?.title ||
+      sizeDoc?.name ||
+      sizeDoc?.label ||
+      (typeof item.size === "string" || typeof item.size === "number"
+        ? String(item.size)
+        : "");
 
     if (!label) continue;
 
@@ -48,17 +62,19 @@ function normalizeProduct(doc: Product): StorefrontProduct {
     }
   }
 
-  const categoryName =
+  const categoryDoc =
     doc.category && typeof doc.category === "object"
-      ? (doc.category as Category).title ||
-        (doc.category as Category).name ||
-        ""
-      : "";
+      ? (doc.category as Category & { name?: string })
+      : null;
+
+  const categoryName = categoryDoc?.title || categoryDoc?.name || "";
+
+  const id = String(doc.id);
 
   return {
-    id: doc.id,
+    id,
     name: doc.title,
-    slug: doc.slug || doc.id,
+    slug: doc.slug || id,
     category: categoryName,
     description: doc.description,
     image: images[0] || "/placeholder-product.png",
