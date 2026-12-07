@@ -1,0 +1,53 @@
+.quick-add--sizes {
+  justify-content: space-around;
+  padding: 8px 10px;
+  gap: 6px;
+}
+
+.quick-add-size-btn {
+  flex: 1;
+  height: 28px;
+  border: 1px solid rgba(239, 245, 239, 0.45);
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.quick-add-size-btn:hover {
+  background: var(--sage);
+  color: var(--coffee);
+}
+
+.size-picker-option.is-selected {
+  background: red;
+  color: var(--sage, #eff5ef);
+  border-color: var(--coffee, #2f2621);
+}
+
+@media (max-width: 700px) {
+  .quick-add {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 8px;
+    transform: translateY(0);
+    opacity: 1;
+    background-color: #573924;
+    color: var(--sage, #eff5ef);
+  }
+
+  .quick-add--sizes {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .quick-add-size-btn {
+    min-height: 38px;
+    height: auto;
+    font-size: 13px;
+  }
+}
