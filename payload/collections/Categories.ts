@@ -1,6 +1,6 @@
 // src/collections/Categories.ts
 import type { CollectionConfig } from "payload";
-import { anyone, isAdmin } from "../access";
+import { anyone, isAdmin } from "../access/index";
 
 export const Categories: CollectionConfig = {
   slug: "categories",
