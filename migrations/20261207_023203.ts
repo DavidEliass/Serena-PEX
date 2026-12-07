@@ -1,4 +1,4 @@
-import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
+import { MigrateUpArgs, MigrateDownArgs, sql } from "@payloadcms/db-postgres";
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
@@ -341,7 +341,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "orders_updated_at_idx" ON "orders" USING btree ("updated_at");
   CREATE INDEX "orders_created_at_idx" ON "orders" USING btree ("created_at");
   CREATE UNIQUE INDEX "coupons_code_idx" ON "coupons" USING btree ("code");
-  CREATE INDEX "coupons_updated_at_idx" ON "coupons" USING btree ("updated_at");
+  CREATE INDEX "coupons_updated_at_idx" ON "coupons" USING btree ("updated_at") ;
   CREATE INDEX "coupons_created_at_idx" ON "coupons" USING btree ("created_at");
   CREATE UNIQUE INDEX "payload_kv_key_idx" ON "payload_kv" USING btree ("key");
   CREATE INDEX "payload_locked_documents_global_slug_idx" ON "payload_locked_documents" USING btree ("global_slug");
@@ -371,10 +371,14 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "payload_migrations_created_at_idx" ON "payload_migrations" USING btree ("created_at");
   CREATE INDEX "store_settings_hero_banners_order_idx" ON "store_settings_hero_banners" USING btree ("_order");
   CREATE INDEX "store_settings_hero_banners_parent_id_idx" ON "store_settings_hero_banners" USING btree ("_parent_id");
-  CREATE INDEX "store_settings_hero_banners_image_idx" ON "store_settings_hero_banners" USING btree ("image_id");`)
+  CREATE INDEX "store_settings_hero_banners_image_idx" ON "store_settings_hero_banners" USING btree ("image_id");`);
 }
 
-export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+export async function down({
+  db,
+  payload,
+  req,
+}: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
    DROP TABLE "users_sessions" CASCADE;
   DROP TABLE "users" CASCADE;
@@ -403,5 +407,5 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "store_settings" CASCADE;
   DROP TYPE "public"."enum_orders_status";
   DROP TYPE "public"."enum_orders_payment_method";
-  DROP TYPE "public"."enum_coupons_discount_type";`)
+  DROP TYPE "public"."enum_coupons_discount_type";`);
 }
